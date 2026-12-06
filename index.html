@@ -59,6 +59,8 @@
   .paper { counter-increment: papers; display: grid; grid-template-columns: 24px 150px minmax(0, 1fr); gap: 16px; align-items: start; padding: 6px 0 17px; }
   .paper::before { content: counter(papers) "."; align-self: center; text-align: right; font-variant-numeric: tabular-nums; }
   .paper h3 a { color: inherit; }
+  .paper > .cover { grid-column: 2; }
+  .paper > .paper-text { grid-column: 3; }
   .cover {
     --journal-color: #315b70;
     width: 100%;
@@ -109,6 +111,7 @@
     .masthead, .cover, footer { display: none; }
     .wrap { width: 100%; }
     .paper { grid-template-columns: 20px minmax(0, 1fr); break-inside: avoid; }
+    .paper > .paper-text { grid-column: 2; }
     hr { margin-block: 20px; }
     h2 { break-after: avoid; }
   }
@@ -152,16 +155,16 @@
       <h2 id="publications-title">Publications</h2>
       <ol class="papers">
         <li class="paper">
-          <a class="cover" href="https://doi.org/10.1038/s41467-026-79334-7" aria-label="View ROMO1–LONP1–SIRT3 article"><span class="journal">Nature Communications</span><span class="cover-title">A redox-coupled ROMO1–LONP1–SIRT3 axis controls hepatic lipid catabolism</span><span class="cover-meta">2026 · Research article</span></a>
-          <div>
+          <div class="cover" aria-hidden="true"><span class="journal">Nature Communications</span><span class="cover-title">A redox-coupled ROMO1–LONP1–SIRT3 axis controls hepatic lipid catabolism</span><span class="cover-meta">2026 · Research article</span></div>
+          <div class="paper-text">
             <h3><a href="https://doi.org/10.1038/s41467-026-79334-7">A redox-coupled ROMO1–LONP1–SIRT3 axis controls hepatic lipid catabolism</a></h3>
             <p class="citation">Peng, K., <strong>Qiu, S.</strong>, Ren, Y., Xu, F., Zhang, W., Xu, Y., Wang, Y., Fu, L., Zhang, X., Duan, X., Cheng, H. &amp; Wang, X. <span class="venue">(2026) <i>Nature Communications</i></span>. Published online 16 November 2026.</p>
             <p class="summary">Identifies a mitochondrial signaling pathway that links redox regulation to fatty acid oxidation in the liver.</p>
           </div>
         </li>
         <li class="paper">
-          <a class="cover methods" href="https://doi.org/10.1038/s41592-025-02780-6" aria-label="View multicolor miniature microscope article"><span class="journal">Nature Methods</span><span class="cover-title">A versatile miniature two-photon microscope enabling multicolor deep-brain imaging</span><span class="cover-meta">2025 · Research article</span></a>
-          <div>
+          <div class="cover methods" aria-hidden="true"><span class="journal">Nature Methods</span><span class="cover-title">A versatile miniature two-photon microscope enabling multicolor deep-brain imaging</span><span class="cover-meta">2025 · Research article</span></div>
+          <div class="paper-text">
             <h3><a href="https://doi.org/10.1038/s41592-025-02780-6">A versatile miniature two-photon microscope enabling multicolor deep-brain imaging</a></h3>
             <p class="citation">Wu, R.<sup>†</sup>, Zhao, C.<sup>†</sup>, <strong>Qiu, S.</strong><sup>†</sup>, Zhu, Y., Zhang, L., Fu, Q., Hu, Y., Wu, D., Yu, F., Zhou, F., Huang, H., Zhang, Y., Wang, X., Wang, A. &amp; Cheng, H. <span class="venue">(2025) <i>Nature Methods</i></span>, 22, 1935–1943.</p>
             <p class="summary">Introduces a lightweight microscope for multicolor imaging of neural and mitochondrial signals deep in the brains of freely moving mice.</p>
@@ -169,40 +172,40 @@
           </div>
         </li>
         <li class="paper">
-          <a class="cover mito" href="https://doi.org/10.1016/j.mitoco.2025.08.002" aria-label="View neuronal mitochondrial calcium imaging article"><span class="journal">Mitochondrial Communications</span><span class="cover-title">In vivo imaging of neuronal mitochondrial Ca²⁺ transients with two-photon microscopy in awake mice</span><span class="cover-meta">2025 · Research article</span></a>
-          <div>
+          <div class="cover mito" aria-hidden="true"><span class="journal">Mitochondrial Communications</span><span class="cover-title">In vivo imaging of neuronal mitochondrial Ca²⁺ transients with two-photon microscopy in awake mice</span><span class="cover-meta">2025 · Research article</span></div>
+          <div class="paper-text">
             <h3><a href="https://doi.org/10.1016/j.mitoco.2025.08.002">In vivo imaging of neuronal mitochondrial Ca²⁺ transients with two-photon microscopy in awake mice</a></h3>
             <p class="citation"><strong>Qiu, S.</strong><sup>†</sup>, Zhang, H.<sup>†</sup>, Zhou, F., Huang, H., Cheng, H. &amp; Wang, X. <span class="venue">(2025) <i>Mitochondrial Communications</i></span>, 3, 54–65.</p>
             <p class="summary">Presents a workflow for recording and analyzing calcium transients in neuronal mitochondria in awake mice.</p>
           </div>
         </li>
         <li class="paper">
-          <a class="cover" href="https://doi.org/10.1038/s41467-025-60503-z" aria-label="View ROMO1 and aging article"><span class="journal">Nature Communications</span><span class="cover-title">ROMO1 overexpression protects the mitochondrial cysteinome from oxidations in aging</span><span class="cover-meta">2025 · Research article</span></a>
-          <div>
+          <div class="cover" aria-hidden="true"><span class="journal">Nature Communications</span><span class="cover-title">ROMO1 overexpression protects the mitochondrial cysteinome from oxidations in aging</span><span class="cover-meta">2025 · Research article</span></div>
+          <div class="paper-text">
             <h3><a href="https://doi.org/10.1038/s41467-025-60503-z">ROMO1 overexpression protects the mitochondrial cysteinome from oxidations in aging</a></h3>
             <p class="citation">Xu, F.<sup>†</sup>, Huang, H.<sup>†</sup>, Peng, K., Jian, C., Wu, H., Jing, Z., <strong>Qiu, S.</strong>, Chen, Y., Liu, K., Fu, L., Wang, Y., Yang, J., Duan, X., Wang, C., Cheng, H. &amp; Wang, X. <span class="venue">(2025) <i>Nature Communications</i></span>, 16, 5133.</p>
             <p class="summary">Shows that increased ROMO1 expression helps protect mitochondrial cysteine residues from oxidation during aging.</p>
           </div>
         </li>
         <li class="paper">
-          <a class="cover environment" href="https://doi.org/10.1016/j.scitotenv.2023.164297" aria-label="View polystyrene microplastics article"><span class="journal">Science of the Total Environment</span><span class="cover-title">Polystyrene microplastics trigger adiposity in mice by remodeling gut microbiota and boosting fatty acid synthesis</span><span class="cover-meta">2023 · Research article</span></a>
-          <div>
+          <div class="cover environment" aria-hidden="true"><span class="journal">Science of the Total Environment</span><span class="cover-title">Polystyrene microplastics trigger adiposity in mice by remodeling gut microbiota and boosting fatty acid synthesis</span><span class="cover-meta">2023 · Research article</span></div>
+          <div class="paper-text">
             <h3><a href="https://doi.org/10.1016/j.scitotenv.2023.164297">Polystyrene microplastics trigger adiposity in mice by remodeling gut microbiota and boosting fatty acid synthesis</a></h3>
             <p class="citation">Huang, H., Wei, F., <strong>Qiu, S.</strong>, Xing, B. &amp; Hou, J. <span class="venue">(2023) <i>Science of the Total Environment</i></span>, 890, 164297.</p>
             <p class="summary">Examines how exposure to polystyrene microplastics affects the gut microbiota and fat accumulation in mice.</p>
           </div>
         </li>
         <li class="paper">
-          <a class="cover frontiers" href="https://doi.org/10.3389/fcell.2021.670392" aria-label="View replication fork review"><span class="journal">Frontiers in Cell and Developmental Biology</span><span class="cover-title">Replication Fork Reversal and Protection</span><span class="cover-meta">2021 · Mini review</span></a>
-          <div>
+          <div class="cover frontiers" aria-hidden="true"><span class="journal">Frontiers in Cell and Developmental Biology</span><span class="cover-title">Replication Fork Reversal and Protection</span><span class="cover-meta">2021 · Mini review</span></div>
+          <div class="paper-text">
             <h3><a href="https://doi.org/10.3389/fcell.2021.670392">Replication Fork Reversal and Protection</a></h3>
             <p class="citation"><strong>Qiu, S.</strong><sup>†</sup>, Jiang, G.<sup>†</sup>, Cao, L. &amp; Huang, J. <span class="venue">(2021) <i>Frontiers in Cell and Developmental Biology</i></span>, 9, 670392.</p>
             <p class="summary">Reviews how stalled replication forks reverse and how cells protect and restart them under replication stress.</p>
           </div>
         </li>
         <li class="paper">
-          <a class="cover zju" href="https://doi.org/10.1631/jzus.B2000289" aria-label="View MRN complex review"><span class="journal">Journal of Zhejiang University-SCIENCE B</span><span class="cover-title">MRN complex is an essential effector of DNA damage repair</span><span class="cover-meta">2021 · Review</span></a>
-          <div>
+          <div class="cover zju" aria-hidden="true"><span class="journal">Journal of Zhejiang University-SCIENCE B</span><span class="cover-title">MRN complex is an essential effector of DNA damage repair</span><span class="cover-meta">2021 · Review</span></div>
+          <div class="paper-text">
             <h3><a href="https://doi.org/10.1631/jzus.B2000289">MRN complex is an essential effector of DNA damage repair</a></h3>
             <p class="citation"><strong>Qiu, S.</strong> &amp; Huang, J. <span class="venue">(2021) <i>Journal of Zhejiang University-SCIENCE B</i></span>, 22(1), 31–37.</p>
             <p class="summary">Summarizes how the MRE11–RAD50–NBS1 complex senses and coordinates repair of DNA double-strand breaks.</p>
