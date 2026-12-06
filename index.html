@@ -28,15 +28,83 @@
     gap: 16px;
   }
   .brand { color: var(--ink); display: inline-flex; align-items: center; gap: 11px; font-size: 20px; }
-  .monogram {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid #a5bac8;
+  .fox {
+    --fox-fur: #a85030;
+    --fox-shade: #733a2b;
+    --fox-cream: #f3e4d3;
+    position: relative;
+    display: inline-block;
+    flex: 0 0 54px;
+    height: 35px;
+  }
+  .fox > span { position: absolute; display: block; }
+  .fox-tail {
+    top: 11px;
+    left: 0;
+    width: 25px;
+    height: 17px;
+    background: linear-gradient(112deg, var(--fox-cream) 22%, var(--fox-fur) 26% 88%, var(--fox-shade) 100%);
+    border: 1px solid var(--fox-shade);
+    border-radius: 15% 66% 7% 87% / 38% 42% 24% 76%;
+    transform-origin: 94% 65%;
+    animation: wag-tail 3.4s ease-in-out infinite;
+  }
+  .fox-body {
+    top: 15px;
+    left: 19px;
+    width: 23px;
+    height: 13px;
+    border: 1px solid var(--fox-shade);
+    border-radius: 54% 45% 41% 47%;
+    background: linear-gradient(168deg, var(--fox-fur) 68%, var(--fox-cream) 71%);
+    transform: rotate(-8deg);
+  }
+  .fox-head {
+    top: 5px;
+    left: 35px;
+    width: 19px;
+    height: 18px;
+    clip-path: polygon(4% 43%, 10% 0, 34% 29%, 54% 20%, 63% 46%, 100% 74%, 77% 93%, 35% 100%, 0 72%);
+    background: linear-gradient(153deg, var(--fox-fur) 56%, var(--fox-cream) 57%);
+    transform-origin: 12% 82%;
+    animation: tilt-head 3.4s ease-in-out infinite;
+  }
+  .fox-head::before, .fox-head::after {
+    content: "";
+    position: absolute;
+    background: #372a27;
     border-radius: 50%;
-    color: var(--accent);
-    font: 17px Georgia, serif;
+  }
+  .fox-head::before { top: 8px; left: 10px; width: 2px; height: 2px; }
+  .fox-head::after { top: 12px; right: 0; width: 4px; height: 3px; }
+  .fox-leg {
+    top: 24px;
+    width: 3px;
+    height: 9px;
+    border-radius: 0 0 2px 2px;
+    background: var(--fox-shade);
+    transform-origin: center 0;
+    animation: fox-step 3.4s ease-in-out infinite;
+  }
+  .fox-leg.hind { left: 23px; }
+  .fox-leg.front { left: 38px; animation-delay: -.2s; }
+  @keyframes wag-tail {
+    0%, 100% { transform: rotate(5deg); }
+    42% { transform: rotate(22deg); }
+    62% { transform: rotate(-9deg); }
+  }
+  @keyframes tilt-head {
+    0%, 100% { transform: rotate(0); }
+    48% { transform: rotate(-9deg); }
+    69% { transform: rotate(5deg); }
+  }
+  @keyframes fox-step {
+    0%, 27%, 78%, 100% { transform: rotate(8deg); }
+    51% { transform: rotate(-19deg); }
+    65% { transform: rotate(14deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fox > span { animation: none; }
   }
   nav { display: flex; gap: 24px; align-items: center; font-size: .9rem; }
   .nav-home::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; background: var(--accent); border-radius: 50%; vertical-align: 2px; }
@@ -96,7 +164,6 @@
     .wrap { width: calc(100% - 36px); }
     .masthead { min-height: 74px; flex-wrap: wrap; padding-block: 12px; }
     .brand { font-size: 17px; }
-    .monogram { width: 32px; height: 32px; }
     nav { gap: 13px; }
     .paper { grid-template-columns: 17px 70px minmax(0, 1fr); gap: 10px; padding-bottom: 21px; }
     .paper h3 { font-size: 1.05rem; }
@@ -119,7 +186,7 @@
 </head>
 <body>
   <header class="wrap masthead">
-    <a class="brand" href="./"><span class="monogram" aria-hidden="true">SQ</span> Shan Qiu</a>
+    <a class="brand" href="./"><span class="fox" aria-hidden="true"><span class="fox-tail"></span><span class="fox-leg hind"></span><span class="fox-leg front"></span><span class="fox-body"></span><span class="fox-head"></span></span> Shan Qiu</a>
     <nav aria-label="Main navigation">
       <a class="nav-home" href="#home">Home</a>
       <a href="#publications">Publications</a>
